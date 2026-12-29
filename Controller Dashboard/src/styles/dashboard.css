@@ -1,0 +1,768 @@
+/* ============================================================
+   dashboard.css – layout & all component styles
+   ============================================================ */
+
+/* ── Root app layout ──────────────────────────────────────── */
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+}
+
+.dashboard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATUS BAR
+══════════════════════════════════════════════════════════ */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 10;
+  min-height: 40px;
+}
+
+.status-bar__title {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.app-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.status-bar__indicators {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.status-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Divider between indicator groups */
+.status-bar__divider {
+  width: 1px;
+  height: 14px;
+  background: var(--border-dim);
+  flex-shrink: 0;
+}
+
+.flight-status-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-base);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.flight-status-badge--armed {
+  color: #5cc976;
+  background: var(--green-dim);
+  border-color: var(--green-border);
+}
+.flight-status-badge--arming {
+  color: var(--amber);
+  background: var(--amber-dim);
+  border-color: var(--amber-border);
+}
+.flight-status-badge--disarmed {
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+  border-color: var(--border-base);
+}
+
+.flight-mode-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  padding: 2px 7px;
+  border: 1px solid var(--border-base);
+  border-radius: var(--r-sm);
+  background: var(--bg-base);
+  flex-shrink: 0;
+}
+
+.battery-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.battery-voltage {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MAIN GRID
+══════════════════════════════════════════════════════════ */
+.dashboard__main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(175px, 1fr) 1.5fr minmax(175px, 1fr);
+  gap: 8px;
+  padding: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dashboard__left,
+.dashboard__right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.dashboard__centre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CAMERA FEED
+══════════════════════════════════════════════════════════ */
+.camera-container {
+  position: relative;
+  flex: 1 1 0;
+  background: #0b0d10;
+  border: 1px solid var(--border-base);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.camera-stream {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.camera-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  width: 100%;
+  height: 100%;
+}
+
+.camera-overlay__icon {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+.camera-overlay__icon--error {
+  color: var(--red);
+  opacity: 0.85;
+}
+.camera-overlay__text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.camera-overlay__sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.camera-overlay__btn {
+  margin-top: 6px;
+}
+
+.camera-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+
+.camera-controls__btn {
+  background: rgba(21, 24, 29, 0.85);
+  border-color: var(--border-base);
+}
+
+/* Live status pill */
+.camera-rec {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: rgba(21, 24, 29, 0.85);
+  border: 1px solid var(--border-base);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  z-index: 3;
+}
+.camera-rec__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* ══════════════════════════════════════════════════════════
+   VIRTUAL JOYSTICK
+══════════════════════════════════════════════════════════ */
+.joystick-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 8px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.joystick-readouts {
+  display: flex;
+  gap: 14px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+.joystick-readout {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.joystick-readout span {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.joystick-readout strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.72rem;
+  min-width: 42px;
+  display: inline-block;
+  text-align: right;
+}
+
+.joystick-outer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  z-index: 1;
+}
+
+.joystick-dir {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.joystick-dir--v {
+  width: 34px;
+  text-align: center;
+  line-height: 1.2;
+}
+.joystick-dir--top {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.joystick-dir--bottom {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.joystick-base {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1;
+  max-height: 100%;
+  min-width: 80px;
+  min-height: 80px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 1.5px solid var(--border-base);
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease;
+}
+.joystick-base--active,
+.joystick-base:active {
+  border-color: var(--blue-border);
+}
+
+/* Instrumentation SVG overlay inside gimbal */
+.joystick-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #2b323d;
+  border: 1.5px solid #566173;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.joystick-base--active .joystick-knob,
+.joystick-base:active .joystick-knob {
+  background: #303947;
+  border-color: var(--blue);
+}
+
+/* Tactile concentric ring on gimbal stick cap */
+.joystick-knob::before {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Restrained center pip on knob */
+.joystick-knob::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: background-color 0.12s ease;
+}
+
+.joystick-base--active .joystick-knob::after,
+.joystick-base:active .joystick-knob::after {
+  background: var(--blue);
+}
+
+.joystick-title {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FLIGHT CONTROLS
+══════════════════════════════════════════════════════════ */
+.flight-controls {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--r-lg);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.flight-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dim);
+}
+.mode-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.mode-value {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.mode-unavail {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+.arm-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.arm-row .btn--arm,
+.arm-row .btn--disarm {
+  flex: 1;
+}
+
+.arm-block-reason {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--amber);
+  padding: 5px 8px;
+  background: var(--amber-dim);
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--amber);
+}
+
+.ack-message {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  padding: 4px 8px;
+  background: var(--bg-raised);
+  border-radius: var(--r-sm);
+}
+
+.sim-notice {
+  font-size: 0.68rem;
+  color: var(--amber);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ── Confirm overlay ─────────────────────────────────────── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  backdrop-filter: blur(2px);
+}
+.confirm-dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  max-width: 340px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.confirm-icon {
+  color: var(--amber);
+}
+.confirm-text {
+  font-size: 0.84rem;
+  text-align: center;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.confirm-buttons .btn {
+  flex: 1;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TELEMETRY PANEL
+══════════════════════════════════════════════════════════ */
+.telemetry-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--r-lg);
+  padding: 6px 10px;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+.telemetry-panel--stale {
+  border-color: var(--amber-border);
+}
+
+.telemetry-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.telemetry-panel__title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.telem-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.telem-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--border-dim);
+  border-right: 1px solid var(--border-dim);
+  min-width: 0;
+}
+.telem-cell:nth-child(5n) {
+  border-right: none;
+}
+.telem-cell:nth-child(n+11) {
+  border-bottom: none;
+  padding-bottom: 1px;
+}
+
+.telem-label {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.telem-value {
+  color: var(--text-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SETTINGS PANEL
+══════════════════════════════════════════════════════════ */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 600;
+  backdrop-filter: blur(2px);
+  padding: 12px;
+}
+
+.settings-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: var(--r-xl);
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.settings-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  background: var(--bg-raised);
+}
+.settings-panel__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settings-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-panel__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  background: var(--bg-raised);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.settings-section__title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.settings-mode-row {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-hw-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--red-dim);
+  border: 1px solid var(--red-border);
+  border-radius: var(--r-md);
+  padding: 10px;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings-field__label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.settings-field__input {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-base);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  padding: 7px 10px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.15s ease;
+}
+.settings-field__input:focus {
+  border-color: var(--blue);
+}
+.settings-field__input--number {
+  max-width: 130px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══════════════════════════════════════════════════════════
+   DISCONNECT WARNING BANNER
+══════════════════════════════════════════════════════════ */
+.disconnect-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--red-dim);
+  border-bottom: 1px solid var(--red-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #f07b78;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .telem-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard__main {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .dashboard__centre { order: -1; }
+  .dashboard__left   { order: 1; }
+  .dashboard__right  { order: 2; }
+}
